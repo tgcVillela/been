@@ -28,7 +28,7 @@ if(still||!('IntersectionObserver' in window)){els.forEach(function(el){el.class
 else{
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     var el=e.target;
-    if(e.isIntersecting){el.classList.remove('up');el.classList.add('in')}
+    if(e.isIntersecting){el.classList.remove('up');el.classList.add('in');if(el.closest('.faq'))io.unobserve(el)}/* preguntas: aparecen una sola vez */
     else if(el.classList.contains('in')){el.classList.remove('in');el.classList.toggle('up',e.boundingClientRect.top<0)}
   })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(el){io.observe(el)});

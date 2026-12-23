@@ -10,6 +10,7 @@ btn.type='button';btn.className='sel-btn';btn.id='sp-btn';
 btn.setAttribute('role','combobox');btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sp-list');btn.setAttribute('aria-labelledby','sp-label sp-btn');
 list.className='sel-list';list.id='sp-list';list.hidden=true;list.setAttribute('role','listbox');list.setAttribute('aria-labelledby','sp-label');
 box.appendChild(btn);box.appendChild(list);
+var veil=document.createElement('div');veil.className='sel-veil';s.form.appendChild(veil);/* difuminado detrás de la lista abierta */
 s.tabIndex=-1;s.setAttribute('aria-hidden','true');
 s.addEventListener('focus',function(){btn.focus()});
 label.addEventListener('click',function(e){e.preventDefault();btn.focus()});
@@ -28,8 +29,8 @@ function sync(){
 }
 function pick(v){s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))}
 function mark(i){act=i;items.forEach(function(li,n){li.classList.toggle('act',n===i)});btn.setAttribute('aria-activedescendant',items[i].id)}
-function open(){list.hidden=false;btn.setAttribute('aria-expanded','true');mark(Math.max(0,opts.indexOf(s.options[s.selectedIndex])));list.scrollIntoView({block:'nearest'})}
-function close(){list.hidden=true;btn.setAttribute('aria-expanded','false');btn.removeAttribute('aria-activedescendant')}
+function open(){list.hidden=false;s.form.classList.add('sel-on');btn.setAttribute('aria-expanded','true');mark(Math.max(0,opts.indexOf(s.options[s.selectedIndex])));list.scrollIntoView({block:'nearest'})}
+function close(){list.hidden=true;s.form.classList.remove('sel-on');btn.setAttribute('aria-expanded','false');btn.removeAttribute('aria-activedescendant')}
 
 btn.addEventListener('click',function(){list.hidden?open():close()});
 btn.addEventListener('keydown',function(e){
